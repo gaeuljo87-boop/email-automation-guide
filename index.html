@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>PDF 첨부 자동 발송 메뉴얼 (샘플 템플릿)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">PDF 첨부 자동 발송 메뉴얼 (샘플 템플릿)</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#pdf-첨부-자동-발송-메뉴얼-샘플-템플릿"
+id="toc-pdf-첨부-자동-발송-메뉴얼-샘플-템플릿">📧 PDF 첨부 자동 발송
+메뉴얼 (샘플 템플릿)</a>
+<ul>
+<li><a href="#개요" id="toc-개요">📋 개요</a></li>
+<li><a href="#사전-준비사항" id="toc-사전-준비사항">🔧 사전
+준비사항</a></li>
+<li><a href="#google-api-설정" id="toc-google-api-설정">🚀 Google API
+설정</a></li>
+<li><a href="#엑셀-파일-형식-명단.xlsx"
+id="toc-엑셀-파일-형식-명단.xlsx">📊 엑셀 파일 형식 (명단.xlsx)</a></li>
+<li><a href="#폴더-구조" id="toc-폴더-구조">📁 폴더 구조</a></li>
+<li><a href="#python-코드" id="toc-python-코드">💻 Python 코드</a></li>
+<li><a href="#실행-방법" id="toc-실행-방법">▶️ 실행 방법</a></li>
+<li><a href="#주의사항" id="toc-주의사항">⚠️ 주의사항</a></li>
+<li><a href="#문제-해결" id="toc-문제-해결">🔍 문제 해결</a></li>
+<li><a href="#readme---샘플-템플릿-설명"
+id="toc-readme---샘플-템플릿-설명">📝 README - 샘플 템플릿 설명</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="pdf-첨부-자동-발송-메뉴얼-샘플-템플릿">📧 PDF 첨부 자동 발송
+메뉴얼 (샘플 템플릿)</h1>
+<h2 id="개요">📋 개요</h2>
+<p>이 문서는 Gmail API를 사용하여 개별 PDF 파일을 첨부하여 자동으로
+발송하는 프로그램의 설정 및 사용 방법을 안내합니다.<br />
+<strong>⚠️ 본 문서는 샘플 템플릿입니다. 실제 적용 시 조직의 보안 정책을
+반드시 검토하세요.</strong></p>
+<hr />
+<h2 id="사전-준비사항">🔧 사전 준비사항</h2>
+<h3 id="필요한-소프트웨어">1. 필요한 소프트웨어</h3>
+<ul>
+<li><p>Python 3.7 이상</p></li>
+<li><p>필요한 Python 패키지:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install google-auth-oauthlib google-auth-httplib2 google-api-python-client openpyxl</span></code></pre></div></li>
+</ul>
+<h3 id="필요한-파일">2. 필요한 파일</h3>
+<ul>
+<li><code>명단.xlsx</code>: 발송 대상자 정보가 담긴 엑셀 파일</li>
+<li>첨부파일 폴더: 소득공제신고서 및 원천징수영수증 PDF 파일들</li>
+</ul>
+<hr />
+<h2 id="google-api-설정">🚀 Google API 설정</h2>
+<h3 id="step-1-google-cloud-console-프로젝트-생성">STEP 1: Google Cloud
+Console 프로젝트 생성</h3>
+<ol type="1">
+<li><strong>Google Cloud Console 접속</strong>
+<ul>
+<li>https://console.cloud.google.com 접속</li>
+<li>Google 계정으로 로그인</li>
+</ul></li>
+<li><strong>새 프로젝트 생성</strong>
+<ul>
+<li>상단 프로젝트 선택 드롭다운 클릭</li>
+<li>“새 프로젝트” 클릭</li>
+<li>프로젝트 이름 입력 (예: “소득공제-자동발송”)</li>
+<li>“만들기” 클릭</li>
+</ul></li>
+<li><strong>프로젝트 선택</strong>
+<ul>
+<li>생성된 프로젝트가 선택되었는지 확인</li>
+</ul></li>
+</ol>
+<hr />
+<h3 id="step-2-gmail-api-활성화">STEP 2: Gmail API 활성화</h3>
+<ol type="1">
+<li><strong>API 및 서비스 메뉴</strong>
+<ul>
+<li>왼쪽 메뉴에서 “API 및 서비스” → “라이브러리” 클릭</li>
+</ul></li>
+<li><strong>Gmail API 검색 및 활성화</strong>
+<ul>
+<li>검색창에 “Gmail API” 입력</li>
+<li>“Gmail API” 클릭</li>
+<li>“사용” 버튼 클릭</li>
+</ul></li>
+</ol>
+<hr />
+<h3 id="step-3-oauth-동의-화면-구성">STEP 3: OAuth 동의 화면 구성</h3>
+<ol type="1">
+<li><strong>OAuth 동의 화면 설정</strong>
+<ul>
+<li>“API 및 서비스” → “OAuth 동의 화면” 클릭</li>
+<li>User Type: “외부” 선택</li>
+<li>“만들기” 클릭</li>
+</ul></li>
+<li><strong>앱 정보 입력</strong>
+<ul>
+<li>앱 이름: “소득공제 자동발송” (또는 원하는 이름)</li>
+<li>사용자 지원 이메일: 본인 이메일 선택</li>
+<li>개발자 연락처 정보: 본인 이메일 입력</li>
+<li>“저장 후 계속” 클릭</li>
+</ul></li>
+<li><strong>범위 추가</strong>
+<ul>
+<li>“범위 추가 또는 삭제” 클릭</li>
+<li>검색창에 “Gmail API” 입력</li>
+<li><code>https://www.googleapis.com/auth/gmail.send</code> 선택</li>
+<li>“업데이트” 클릭</li>
+<li>“저장 후 계속” 클릭</li>
+</ul></li>
+<li><strong>테스트 사용자 추가</strong>
+<ul>
+<li>“ADD USERS” 클릭</li>
+<li>발송에 사용할 Gmail 계정 추가</li>
+<li>“저장 후 계속” 클릭</li>
+</ul></li>
+</ol>
+<hr />
+<h3 id="step-4-프로덕션으로-게시-상태-변경">STEP 4: 프로덕션으로 게시
+상태 변경</h3>
+<ol type="1">
+<li><strong>게시 상태 확인</strong>
+<ul>
+<li>“OAuth 동의 화면” 메뉴에서 현재 게시 상태 확인</li>
+<li>“테스트” 상태로 되어 있음</li>
+</ul></li>
+<li><strong>프로덕션으로 변경</strong>
+<ul>
+<li>“앱 게시” 버튼 클릭</li>
+<li>확인 대화상자에서 “확인” 클릭</li>
+<li>게시 상태가 “프로덕션”으로 변경됨</li>
+</ul></li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>주의</strong>: 프로덕션으로 게시하면 Google의 검토를
+받아야 할 수 있습니다. 내부 사용 목적이라면 테스트 모드로 유지하고
+테스트 사용자에 발송 계정을 추가하는 것도 가능합니다.</p>
+</blockquote>
+<hr />
+<h3 id="step-5-oauth-2.0-클라이언트-id-생성-credentials.json">STEP 5:
+OAuth 2.0 클라이언트 ID 생성 (credentials.json)</h3>
+<ol type="1">
+<li><strong>사용자 인증 정보 만들기</strong>
+<ul>
+<li>“API 및 서비스” → “사용자 인증 정보” 클릭</li>
+<li>상단 “+ 사용자 인증 정보 만들기” 클릭</li>
+<li>“OAuth 클라이언트 ID” 선택</li>
+</ul></li>
+<li><strong>애플리케이션 유형 선택</strong>
+<ul>
+<li>애플리케이션 유형: “데스크톱 앱” 선택</li>
+<li>이름: “소득공제 발송 클라이언트” (또는 원하는 이름)</li>
+<li>“만들기” 클릭</li>
+</ul></li>
+<li><strong>credentials.json 다운로드</strong>
+<ul>
+<li>생성된 OAuth 클라이언트 정보 화면에서 “JSON 다운로드” 클릭</li>
+<li>다운로드한 파일 이름을 <code>credentials.json</code>으로 변경</li>
+<li>파일을 Python 스크립트와 같은 폴더에 저장</li>
+</ul></li>
+</ol>
+<hr />
+<h3 id="step-6-token.json-생성-최초-인증">STEP 6: token.json 생성 (최초
+인증)</h3>
+<ol type="1">
+<li><strong>Python 스크립트 최초 실행</strong>
+<ul>
+<li>프로그램을 처음 실행하면 자동으로 브라우저가 열림</li>
+</ul></li>
+<li><strong>Google 계정 로그인</strong>
+<ul>
+<li>발송에 사용할 Gmail 계정으로 로그인</li>
+</ul></li>
+<li><strong>권한 허용</strong>
+<ul>
+<li>“Google에서 확인하지 않은 앱” 경고가 나타날 수 있음</li>
+<li>“고급” → “이동” 클릭</li>
+<li>요청된 권한(Gmail 전송) 허용</li>
+</ul></li>
+<li><strong>token.json 자동 생성</strong>
+<ul>
+<li>인증이 완료되면 <code>token.json</code> 파일이 자동으로 생성됨</li>
+<li>이 파일은 다음 실행부터 재인증 없이 사용됨</li>
+</ul></li>
+</ol>
+<blockquote>
+<p>💡 <strong>참고</strong>: <code>token.json</code>은 인증 토큰이므로
+보안에 주의하고, 공유하거나 Git에 업로드하지 마세요.</p>
+</blockquote>
+<hr />
+<h2 id="엑셀-파일-형식-명단.xlsx">📊 엑셀 파일 형식 (명단.xlsx)</h2>
+<h3 id="필수-컬럼-구조">필수 컬럼 구조</h3>
+<table>
+<thead>
+<tr>
+<th>A열</th>
+<th>B열</th>
+<th>C열</th>
+<th>D열</th>
+<th>E열</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이름</td>
+<td>사번</td>
+<td>이메일</td>
+<td>첨부파일명</td>
+<td>발송여부</td>
+</tr>
+</tbody>
+</table>
+<h3 id="컬럼-설명">컬럼 설명</h3>
+<ul>
+<li><strong>A열 (이름)</strong>: 수신자 이름</li>
+<li><strong>B열 (사번)</strong>: 조직 내부 ID / 비식별 코드 (첨부파일
+찾기용)</li>
+<li><strong>C열 (이메일)</strong>: 받는 사람 이메일 주소 (회사 또는 개인
+이메일)</li>
+<li><strong>D열 (첨부파일명)</strong>: PDF 파일명 (예:
+“employee_001_document.pdf”)</li>
+<li><strong>E열 (발송여부)</strong>: 0 = 미발송, 1 = 발송완료</li>
+</ul>
+<h3 id="예시">예시</h3>
+<pre><code>홍길동    EMP001    person1@example.com    document_001.pdf    0
+김철수    EMP002    person2@example.com    document_002.pdf    0</code></pre>
+<p>⚠️ <strong>개인정보 보호 안내</strong> - 주민번호, 휴대폰 등 민감
+정보는 엑셀에 저장하지 마세요 - 사번이나 내부 비식별 ID를 사용하세요 -
+엑셀 파일은 절대 공개 저장소에 올리지 마세요</p>
+<hr />
+<h2 id="폴더-구조">📁 폴더 구조</h2>
+<pre><code>프로젝트폴더/
+├── credentials.json          # Google API 인증 파일
+├── token.json               # 자동 생성되는 토큰 (최초 실행 후)
+├── 명단.xlsx                # 발송 대상자 명단
+├── 자동발송.py              # Python 스크립트
+└── 첨부파일/                # 첨부할 PDF 파일들
+    ├── 홍길동_소득공제.pdf
+    ├── 김철수_소득공제.pdf
+    └── ...</code></pre>
+<hr />
+<h2 id="python-코드">💻 Python 코드</h2>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> googleapiclient.discovery <span class="im">import</span> build</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google_auth_oauthlib.flow <span class="im">import</span> InstalledAppFlow</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.auth.transport.requests <span class="im">import</span> Request</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> google.oauth2.credentials <span class="im">import</span> Credentials</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> email.message <span class="im">import</span> EmailMessage</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> base64</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> openpyxl <span class="im">import</span> load_workbook</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> winsound</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> email.mime.multipart <span class="im">import</span> MIMEMultipart</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> email.mime.text <span class="im">import</span> MIMEText</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> email.mime.base <span class="im">import</span> MIMEBase</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> email <span class="im">import</span> encoders</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. 구글 인증</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> google_auth():</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    SCOPES <span class="op">=</span> [<span class="st">&quot;https://www.googleapis.com/auth/gmail.send&quot;</span>]</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    creds <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> Path(<span class="st">&quot;token.json&quot;</span>).exists():</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        creds <span class="op">=</span> Credentials.from_authorized_user_file(<span class="st">&quot;token.json&quot;</span>, SCOPES)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> creds <span class="kw">or</span> <span class="kw">not</span> creds.valid:</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> creds <span class="kw">and</span> creds.expired <span class="kw">and</span> creds.refresh_token:</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>            creds.refresh(Request())</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>            flow <span class="op">=</span> InstalledAppFlow.from_client_secrets_file(<span class="st">&quot;credentials.json&quot;</span>, SCOPES)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>            creds <span class="op">=</span> flow.run_local_server(port<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        <span class="co"># token 저장</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;token.json&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="im">as</span> token:</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>            token.write(creds.to_json())</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    service <span class="op">=</span> build(<span class="st">&quot;gmail&quot;</span>, <span class="st">&quot;v1&quot;</span>, credentials<span class="op">=</span>creds)</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> service</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. 이메일 보내기 (첨부파일 포함)</span></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> send_email(받는이메일, 이름, 첨부파일경로):</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 제목/본문 구성</span></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>    제목 <span class="op">=</span> <span class="st">&quot;[HR] Document Delivery&quot;</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    본문 <span class="op">=</span> <span class="ss">f&quot;&quot;&quot;</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;html&gt;</span></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;head&gt;&lt;/head&gt;</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;body&gt;</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;p&gt;</span></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="ss">Hello </span><span class="sc">{이름}</span><span class="ss">,&lt;br&gt;</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;br&gt;</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="ss">Please find the attached document(s) below.&lt;br&gt;</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;br&gt;</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;strong&gt;▶️ Important&lt;/strong&gt;&lt;br&gt;</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a><span class="ss">1. Please keep this document secure and confidential.&lt;br&gt;</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="ss">2. Do not share this email with unauthorized persons.&lt;br&gt;</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;br&gt;</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;strong&gt;▶️ Attachments&lt;/strong&gt;&lt;br&gt;</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a><span class="ss">• Document (PDF)&lt;br&gt;</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;br&gt;</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;strong&gt;▶️ Contact&lt;/strong&gt;&lt;br&gt;</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="ss">• HR Department: hr@example.com&lt;br&gt;</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;/p&gt;</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;/body&gt;</span></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a><span class="ss">&lt;/html&gt;</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a><span class="ss">&quot;&quot;&quot;</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>    <span class="co"># MIME 메시지 생성</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>    message <span class="op">=</span> MIMEMultipart()</span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>    message[<span class="st">&quot;From&quot;</span>] <span class="op">=</span> <span class="st">&quot;hr@company.com&quot;</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>    message[<span class="st">&quot;To&quot;</span>] <span class="op">=</span> 받는이메일</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>    message[<span class="st">&quot;Subject&quot;</span>] <span class="op">=</span> 제목</span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 본문 추가</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>    message.attach(MIMEText(본문, <span class="st">&#39;html&#39;</span>))</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 첨부파일 추가</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> os.path.exists(첨부파일경로):</span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> <span class="bu">open</span>(첨부파일경로, <span class="st">&#39;rb&#39;</span>) <span class="im">as</span> f:</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>            part <span class="op">=</span> MIMEBase(<span class="st">&#39;application&#39;</span>, <span class="st">&#39;octet-stream&#39;</span>)</span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>            part.set_payload(f.read())</span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>            encoders.encode_base64(part)</span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>            part.add_header(</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;Content-Disposition&#39;</span>,</span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>                <span class="ss">f&#39;attachment; filename= </span><span class="sc">{</span>os<span class="sc">.</span>path<span class="sc">.</span>basename(첨부파일경로)<span class="sc">}</span><span class="ss">&#39;</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>            )</span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>            message.attach(part)</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;⚠️ 첨부파일을 찾을 수 없습니다: </span><span class="sc">{첨부파일경로}</span><span class="ss">&quot;</span>)</span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 인코딩</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>    encoded_message <span class="op">=</span> base64.urlsafe_b64encode(message.as_bytes()).decode()</span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>    create_message <span class="op">=</span> {<span class="st">&quot;raw&quot;</span>: encoded_message}</span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 구글 인증 및 발송</span></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a>    service <span class="op">=</span> google_auth()</span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>    send_message <span class="op">=</span> (</span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>        service.users()</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>        .messages()</span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>        .send(userId<span class="op">=</span><span class="st">&quot;me&quot;</span>, body<span class="op">=</span>create_message)</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>        .execute()</span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> send_message</span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a><span class="co"># main 함수</span></span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 엑셀에서 한 행씩 읽고 메일 발송</span></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>    wb <span class="op">=</span> load_workbook(<span class="st">&quot;./명단.xlsx&quot;</span>, data_only<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>    ws <span class="op">=</span> wb.active</span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>    성공건수 <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a>    실패건수 <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, 행 <span class="kw">in</span> <span class="bu">enumerate</span>(ws.iter_rows(min_row<span class="op">=</span><span class="dv">2</span>)):</span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>        이름 <span class="op">=</span> 행[<span class="dv">0</span>].value</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a>        받는이메일 <span class="op">=</span> 행[<span class="dv">3</span>].value</span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>        첨부파일명 <span class="op">=</span> 행[<span class="dv">4</span>].value</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>        발송여부 <span class="op">=</span> 행[<span class="dv">5</span>].value</span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> 발송여부 <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>            첨부파일경로 <span class="op">=</span> <span class="ss">f&quot;./첨부파일/</span><span class="sc">{첨부파일명}</span><span class="ss">&quot;</span></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>            </span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>            <span class="cf">try</span>:</span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a>                result <span class="op">=</span> send_email(받는이메일, 이름, 첨부파일경로)</span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> result:</span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>                    <span class="bu">print</span>(<span class="ss">f&quot;✅ </span><span class="sc">{</span>i<span class="op">+</span><span class="dv">2</span><span class="sc">}</span><span class="ss">행 발송 완료: </span><span class="sc">{이름}</span><span class="ss"> (</span><span class="sc">{받는이메일}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>                    성공건수 <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a>                    <span class="co"># 발송 완료 후 엑셀에 1로 표시</span></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>                    행[<span class="dv">5</span>].value <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span>:</span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>                    <span class="bu">print</span>(<span class="ss">f&quot;❌ </span><span class="sc">{</span>i<span class="op">+</span><span class="dv">2</span><span class="sc">}</span><span class="ss">행 발송 실패: </span><span class="sc">{이름}</span><span class="ss"> (첨부파일 없음)&quot;</span>)</span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>                    실패건수 <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>            <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a>                <span class="bu">print</span>(<span class="ss">f&quot;❌ </span><span class="sc">{</span>i<span class="op">+</span><span class="dv">2</span><span class="sc">}</span><span class="ss">행 발송 실패: </span><span class="sc">{이름}</span><span class="ss"> - </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>                실패건수 <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>                winsound.Beep(frequency<span class="op">=</span><span class="dv">440</span>, duration<span class="op">=</span><span class="dv">500</span>)</span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 결과 저장</span></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>    wb.save(<span class="st">&quot;./명단.xlsx&quot;</span>)</span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 완료 알림</span></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>    winsound.PlaySound(<span class="st">&quot;Asterisk&quot;</span>, winsound.SND_ALIAS)</span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>    winsound.PlaySound(<span class="st">&quot;Asterisk&quot;</span>, winsound.SND_ALIAS)</span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a>    winsound.PlaySound(<span class="st">&quot;Asterisk&quot;</span>, winsound.SND_ALIAS)</span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span> <span class="op">+</span> <span class="st">&quot;=&quot;</span><span class="op">*</span><span class="dv">50</span>)</span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;✅ 발송 완료: </span><span class="sc">{성공건수}</span><span class="ss">건&quot;</span>)</span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;❌ 발송 실패: </span><span class="sc">{실패건수}</span><span class="ss">건&quot;</span>)</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;=&quot;</span><span class="op">*</span><span class="dv">50</span>)</span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a><span class="co"># 실행</span></span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
+<hr />
+<h2 id="실행-방법">▶️ 실행 방법</h2>
+<h3 id="실행-전-체크리스트">1. 실행 전 체크리스트</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code>credentials.json</code> 파일이
+프로젝트 폴더에 있는지 확인</label></li>
+<li><label><input type="checkbox" /><code>명단.xlsx</code> 파일이 올바른
+형식으로 작성되었는지 확인</label></li>
+<li><label><input type="checkbox" /><code>첨부파일</code> 폴더에 모든
+PDF 파일이 있는지 확인</label></li>
+<li><label><input type="checkbox" />Python 패키지가 모두 설치되었는지
+확인</label></li>
+</ul>
+<h3 id="실행-명령어">2. 실행 명령어</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> 자동발송.py</span></code></pre></div>
+<h3 id="최초-실행-시">3. 최초 실행 시</h3>
+<ul>
+<li>브라우저가 자동으로 열림</li>
+<li>Google 계정 로그인 및 권한 허용</li>
+<li><code>token.json</code> 파일 자동 생성</li>
+</ul>
+<h3 id="실행-결과-확인">4. 실행 결과 확인</h3>
+<ul>
+<li>터미널에서 발송 진행 상황 확인</li>
+<li>엑셀 파일의 “발송여부” 컬럼이 자동으로 1로 업데이트됨</li>
+<li>발송 완료 시 비프음 3회</li>
+</ul>
+<hr />
+<h2 id="주의사항">⚠️ 주의사항</h2>
+<h3 id="git버전관리-보안-최우선">🔐 Git/버전관리 보안 (최우선)</h3>
+<p><strong>절대 Git에 커밋하면 안 되는 파일들:</strong></p>
+<pre class="gitignore"><code># 인증 파일 - 절대 공유 금지
+credentials.json
+token.json
+
+# 개인정보 파일
+명단.xlsx
+*.xlsx
+
+# 첨부파일 폴더 (민감 문서 포함)
+첨부파일/
+
+# Python 환경
+__pycache__/
+.env
+.venv/</code></pre>
+<p>프로젝트 폴더에 <code>.gitignore</code> 파일을 반드시 생성하고 위를
+추가하세요!</p>
+<h3 id="일반-주의사항">일반 주의사항</h3>
+<ol type="1">
+<li><strong>Gmail 발송 제한</strong>
+<ul>
+<li>Gmail은 하루 500통, 한 번에 100명까지 발송 가능</li>
+<li>대량 발송 시 시간 간격을 두고 발송 권장</li>
+</ul></li>
+<li><strong>첨부파일 크기</strong>
+<ul>
+<li>Gmail은 최대 25MB까지 첨부 가능</li>
+<li>대용량 파일은 Google Drive 링크 사용 권장</li>
+</ul></li>
+<li><strong>개인정보 보호</strong>
+<ul>
+<li><code>token.json</code>과 <code>credentials.json</code>은 절대 공개
+저장소에 올리지 말 것</li>
+<li><code>.gitignore</code>에 등재하여 실수로 업로드되지 않도록 할
+것</li>
+<li>명단.xlsx는 민감 정보를 포함하므로 로컬에만 보관</li>
+</ul></li>
+<li><strong>재발송 방지</strong>
+<ul>
+<li>발송 완료된 행(발송여부=1)은 자동으로 건너뜀</li>
+<li>재발송이 필요한 경우 해당 행의 발송여부를 0으로 변경</li>
+</ul></li>
+<li><strong>테스트 발송</strong>
+<ul>
+<li>본격 발송 전 소수 인원으로 테스트 권장</li>
+<li>자신의 이메일로 먼저 테스트 발송</li>
+</ul></li>
+<li><strong>조직 정책 검토</strong>
+<ul>
+<li>민감 문서 자동 발송은 조직의 보안/감사 정책 확인 필수</li>
+<li>필요시 보안팀과 협의 후 시행</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="문제-해결">🔍 문제 해결</h2>
+<h3 id="인증-오류-발생-시">1. “인증 오류” 발생 시</h3>
+<ul>
+<li><code>token.json</code> 삭제 후 재실행</li>
+<li><code>credentials.json</code> 파일이 올바른지 확인</li>
+</ul>
+<h3 id="첨부파일을-찾을-수-없습니다-오류">2. “첨부파일을 찾을 수
+없습니다” 오류</h3>
+<ul>
+<li>첨부파일명이 엑셀과 일치하는지 확인</li>
+<li>파일 경로가 올바른지 확인</li>
+</ul>
+<h3 id="api-할당량-초과-오류">3. “API 할당량 초과” 오류</h3>
+<ul>
+<li>Gmail 일일 발송 제한 도달</li>
+<li>다음 날 재시도 또는 발송 속도 조절</li>
+</ul>
+<h3 id="한글-파일명-깨짐">4. 한글 파일명 깨짐</h3>
+<ul>
+<li>파일명을 영문으로 변경하거나</li>
+<li>코드에서 인코딩 처리 추가</li>
+</ul>
+<hr />
+<hr />
+<h2 id="readme---샘플-템플릿-설명">📝 README - 샘플 템플릿 설명</h2>
+<p>이 문서는 <strong>학습/참고 목적의 샘플 템플릿</strong>입니다.<br />
+실제 조직에서 운영할 경우:</p>
+<ul>
+<li>✅ <code>.gitignore</code> 필수 설정</li>
+<li>✅ 민감 정보(개인정보, 인증파일) 철저히 관리</li>
+<li>✅ 조직의 보안/감사 정책 우선 적용</li>
+<li>✅ 필요시 보안팀 검토</li>
+</ul>
+<p><strong>문서 버전</strong>: 1.0 (보안 강화)<br />
+<strong>최종 수정일</strong>: 2026-02-09</p>
+</body>
+</html>

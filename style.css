@@ -1,0 +1,271 @@
+/* Modern and Dynamic Stylesheet */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --accent-color: #e74c3c;
+  --light-bg: #ecf0f1;
+  --text-dark: #2c3e50;
+  --text-light: #7f8c8d;
+  --border-color: #bdc3c7;
+  --success-color: #27ae60;
+  --warning-color: #f39c12;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: #f5f7fa;
+  padding: 20px;
+}
+
+/* Header Styles */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.8em;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+h1 {
+  font-size: 2.5em;
+  border-bottom: 4px solid var(--secondary-color);
+  padding-bottom: 0.5em;
+  margin-bottom: 1em;
+}
+
+h2 {
+  font-size: 2em;
+  border-left: 5px solid var(--secondary-color);
+  padding-left: 0.8em;
+  background-color: rgba(52, 152, 219, 0.05);
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+}
+
+h3 {
+  font-size: 1.5em;
+  color: #34495e;
+}
+
+/* Table of Contents */
+nav#toc {
+  background-color: var(--light-bg);
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border-left: 5px solid var(--secondary-color);
+}
+
+nav#toc h2 {
+  margin-top: 0;
+  border: none;
+  padding-left: 0;
+  background: none;
+  font-size: 1.5em;
+}
+
+nav#toc ul {
+  list-style-position: inside;
+}
+
+nav#toc a {
+  color: var(--secondary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+nav#toc a:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+/* Code Blocks */
+pre {
+  background-color: #282c34;
+  color: #abb2bf;
+  padding: 15px;
+  border-radius: 6px;
+  overflow-x: auto;
+  border-left: 4px solid var(--warning-color);
+  margin: 1em 0;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+code {
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+/* Links */
+a {
+  color: var(--secondary-color);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+
+/* Lists */
+ul, ol {
+  margin: 1em 0 1em 2em;
+}
+
+li {
+  margin: 0.5em 0;
+}
+
+/* Blockquotes */
+blockquote {
+  border-left: 5px solid var(--secondary-color);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: var(--text-light);
+  font-style: italic;
+  background-color: rgba(52, 152, 219, 0.05);
+  padding: 1em;
+  border-radius: 4px;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  background-color: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+tbody tr:hover {
+  background-color: rgba(52, 152, 219, 0.1);
+  transition: background-color 0.3s ease;
+}
+
+/* Container */
+body {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary-color);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+    font-size: 0.95em;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+
+  h2 {
+    font-size: 1.5em;
+  }
+
+  pre {
+    font-size: 0.8em;
+  }
+
+  table {
+    font-size: 0.9em;
+  }
+
+  th, td {
+    padding: 8px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background-color: white;
+  }
+
+  nav#toc {
+    display: none;
+  }
+
+  h1 {
+    page-break-after: avoid;
+  }
+
+  pre {
+    page-break-inside: avoid;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  animation: fadeIn 0.5s ease-in;
+}
+
+/* Emoji Support */
+.emoji {
+  font-size: 1.2em;
+  margin-right: 0.3em;
+}
